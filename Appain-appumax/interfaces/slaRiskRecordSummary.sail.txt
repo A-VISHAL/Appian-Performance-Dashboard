@@ -1,0 +1,20 @@
+a!localVariables(
+  local!risks: {
+    {id: "00001", level: 3, predicted: "1/26/2026 8:15 PM", calc: "1/25/2026 11:45 AM"},
+    {id: "00002", level: 2, predicted: "1/27/2026 4:00 PM", calc: "1/25/2026 2:12 PM"}
+  },
+  a!sectionLayout(
+    label: "Sla Risk",
+    contents: {
+      a!gridField(
+        data: local!risks,
+        columns: {
+          a!gridColumn(label: "Risk ID", value: fv!row.id),
+          a!gridColumn(label: "Risk Level", value: fv!row.level),
+          a!gridColumn(label: "Predicted Completion", value: fv!row.predicted),
+          a!gridColumn(label: "Calculation Date", value: fv!row.calc)
+        }
+      )
+    }
+  )
+)

@@ -1,0 +1,73 @@
+a!localVariables(
+  local!metrics: {
+    {id: 1, name: "Average Case Resolution Time", value: 87.52, date: "1/25/2026"},
+    {id: 2, name: "Employee Productivity Index", value: 95.3, date: "1/25/2026"},
+    {id: 3, name: "SLA Risk Percentage", value: 23.7, date: "1/25/2026"},
+    {id: 4, name: "Customer Satisfaction Score", value: 78.9, date: "1/25/2026"},
+    {id: 5, name: "Average Queue Time", value: 12.4, date: "1/25/2026"}
+  },
+  a!columnsLayout(
+    columns: {
+      /* Left Column: Alerts & Tasks */
+      a!columnLayout(
+        contents: {
+          a!sectionLayout(
+            label: "Alerts",
+            contents: {
+              a!cardLayout(
+                contents: a!richTextDisplayField(
+                  value: {
+                    a!richTextIcon(icon: "bell", color: "ACCENT"),
+                    a!richTextItem(text: " System 15% increase in SLA breaches...", style: "STRONG")
+                  }
+                ),
+                marginBelow: "STANDARD"
+              )
+            }
+          ),
+          a!sectionLayout(
+            label: "Tasks",
+            contents: {
+              a!richTextDisplayField(
+                value: a!richTextItem(text: "Review Workforce Capacity Report", link: a!dynamicLink(), style: "STRONG")
+              )
+            }
+          )
+        },
+        width: "MEDIUM"
+      ),
+      /* Center Column: Metrics Grid */
+      a!columnLayout(
+        contents: {
+          a!sectionLayout(
+            label: "Operational Metrics",
+            contents: {
+              a!gridField(
+                data: local!metrics,
+                columns: {
+                  a!gridColumn(label: "Metric ID", value: fv!row.id, width: "NARROW"),
+                  a!gridColumn(label: "Metric Name", value: fv!row.name),
+                  a!gridColumn(label: "Metric Value", value: fv!row.value, align: "END"),
+                  a!gridColumn(label: "Date", value: fv!row.date)
+                }
+              )
+            }
+          )
+        }
+      ),
+      /* Right Column: Actions */
+      a!columnLayout(
+        contents: {
+          a!buttonLayout(primaryButtons: a!buttonWidget(label: "NEW SIMULATION", style: "OUTLINE")),
+          a!sectionLayout(
+            label: "Quick Links",
+            contents: {
+              a!richTextDisplayField(value: a!richTextItem(text: "Performance Metrics Guide", link: a!safeLink(uri: "#")))
+            }
+          )
+        },
+        width: "MEDIUM"
+      )
+    }
+  )
+)

@@ -1,0 +1,77 @@
+/* Appian SAIL Code: Operational Dashboard
+   Description: Displays active cases, system alerts, and quick tasks.
+*/
+a!localVariables(
+  local!activeCases: {
+    {id: 1, type: "Fraud Investigation", status: "Under Investigation", assigned: "amalk956023", sla: "1/26/2026 9:00 PM"},
+    {id: 2, type: "Customer Complaint", status: "Under Investigation", assigned: "daphnee072527", sla: "1/28/2026 12:15 AM"},
+    {id: 3, type: "Fraud Investigation", status: "Pending Initial Review", assigned: "priyankag074304", sla: "1/28/2026 3:30 PM"},
+    {id: 4, type: "Product Defect Report", status: "Pending Initial Review", assigned: "vinaytejap044490", sla: "1/29/2026 7:45 PM"},
+    {id: 5, type: "Product Defect Report", status: "Under Investigation", assigned: "anubhava0001", sla: "1/31/2026 2:00 AM"}
+  },
+  a!headerContentLayout(
+    header: a!richTextDisplayField(
+      value: a!richTextItem(text: "Operational Dashboard", style: "HEADER_MEDIUM")
+    ),
+    contents: {
+      a!columnsLayout(
+        columns: {
+          /* Alerts and Tasks Column */
+          a!columnLayout(
+            contents: {
+              a!sectionLayout(
+                label: "Alerts",
+                contents: {
+                  a!cardLayout(
+                    contents: a!richTextDisplayField(
+                      value: {
+                        a!richTextIcon(icon: "bell", color: "ACCENT"),
+                        a!richTextItem(text: " John Doe: High risk of SLA breach for Case ID 1001", style: "STRONG")
+                      }
+                    )
+                  ),
+                  a!cardLayout(
+                    contents: a!richTextDisplayField(
+                      value: {
+                        a!richTextIcon(icon: "bell", color: "ACCENT"),
+                        a!richTextItem(text: " Jane Smith: Potential resource shortage in Customer Support")
+                      }
+                    )
+                  )
+                }
+              ),
+              a!sectionLayout(
+                label: "Tasks",
+                contents: {
+                  a!linkField(links: a!dynamicLink(label: "Review SLA Risk Report")),
+                  a!linkField(links: a!dynamicLink(label: "Allocate Resources for Team A"))
+                }
+              )
+            },
+            width: "MEDIUM"
+          ),
+          /* Active Cases Grid Column */
+          a!columnLayout(
+            contents: {
+              a!sectionLayout(
+                label: "Active Cases",
+                contents: {
+                  a!gridField(
+                    data: local!activeCases,
+                    columns: {
+                      a!gridColumn(label: "Case ID", value: fv!row.id, width: "NARROW"),
+                      a!gridColumn(label: "Type", value: fv!row.type),
+                      a!gridColumn(label: "Status", value: fv!row.status),
+                      a!gridColumn(label: "Assigned To", value: fv!row.assigned),
+                      a!gridColumn(label: "SLA Date", value: fv!row.sla)
+                    }
+                  )
+                }
+              )
+            }
+          )
+        }
+      )
+    }
+  )
+)

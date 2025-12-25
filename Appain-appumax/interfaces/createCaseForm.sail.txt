@@ -1,0 +1,30 @@
+a!formLayout(
+  label: "Create Case",
+  instructions: "Form to create a new case in the system",
+  contents: {
+    a!milestoneField(steps: {"Details", "Sla Risk"}, active: 1),
+    a!sectionLayout(
+      label: "Details",
+      contents: {
+        a!columnsLayout(
+          columns: {
+            a!columnLayout(
+              contents: {
+                a!pickerFieldUsers(label: "Assigned To", required: true),
+                a!dateTimeField(label: "Start Date Time", required: true),
+                a!dateTimeField(label: "Completion Date Time", required: true)
+              }
+            ),
+            a!columnLayout(
+              contents: {
+                a!dropdownField(label: "Ref Case Status", placeholder: "Select status", required: true),
+                a!dropdownField(label: "Ref Case Type", placeholder: "Select type", required: true),
+                a!dateTimeField(label: "Sla Date Time", required: true)
+              }
+            )
+          }
+        )
+      }
+    )
+  }
+)

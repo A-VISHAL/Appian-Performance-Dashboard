@@ -1,0 +1,10 @@
+a!formLayout(
+  label: "Create Simulation",
+  instructions: "Form to set up a new what-if scenario simulation",
+  contents: {
+    a!paragraphField(label: "Simulation Result", required: true, height: "MEDIUM"),
+    a!textField(label: "Scenario Name", required: true),
+    a!dateTimeField(label: "Simulation Date Time", required: true),
+    a!checkboxField(choices: {"Is Active"}, value: if(local!isActive, "Is Active", null))
+  }
+)
